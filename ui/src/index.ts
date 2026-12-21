@@ -2,6 +2,7 @@ import { definePlugin } from "@halo-dev/ui-shared";
 import { defineAsyncComponent, markRaw } from "vue";
 import IconParkOutlineTimeline from '~icons/icon-park-outline/timeline'
 import "uno.css";
+import "@/styles/index.css";
 import { VLoading } from "@halo-dev/components";
 import '@xhhaocom/timeline-view';
 import { TimelineExtension } from "@/editor";

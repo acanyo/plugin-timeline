@@ -26,7 +26,8 @@ const groupName = computed({
 <template>
   <input
     v-model.lazy="groupName"
+    data-timeline-ui
     placeholder="输入分组名称，按回车确认"
-    class="bg-gray-50 rounded-md hover:bg-gray-100 block px-2 w-full py-1.5 text-sm text-gray-900 border border-gray-300 focus:ring-blue-500 focus:border-blue-500"
+    class=":uno: bg-surface-subtle rounded-md hover:bg-surface-hover block px-2 w-full py-1.5 text-sm text-foreground border border-input focus:ring-ring focus:border-primary focus:outline-none"
   />
 </template>

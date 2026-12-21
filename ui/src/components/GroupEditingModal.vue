@@ -3,8 +3,9 @@ import type { TimelineGroup } from "@/types";
 import { submitForm } from "@formkit/core";
 import { axiosInstance } from "@halo-dev/api-client";
 import { VSpace, VButton, VModal } from "@halo-dev/components";
-import { cloneDeep } from "lodash-es";
 import {computed, nextTick, onMounted, ref, useTemplateRef} from "vue";
+
+const cloneDeep = <T>(value: T): T => JSON.parse(JSON.stringify(value));
 
 const props = withDefaults(
         defineProps<{
@@ -89,49 +90,51 @@ const handleSaveGroup = async () => {
             <slot name="append-actions" />
         </template>
 
-        <FormKit
-                id="timeline-group-form"
-                v-model="formState.spec"
-                name="timeline-group-form"
-                :actions="false"
-                :config="{ validationVisibility: 'submit' }"
-                type="form"
-                @submit="handleSaveGroup"
-        >
+        <div data-timeline-ui>
+            <FormKit
+                    id="timeline-group-form"
+                    v-model="formState.spec"
+                    name="timeline-group-form"
+                    :actions="false"
+                    :config="{ validationVisibility: 'submit' }"
+                    type="form"
+                    @submit="handleSaveGroup"
+            >
+                <div class=":uno: md:grid md:grid-cols-4 md:gap-6">
+                    <div class=":uno: md:col-span-1">
+                        <div class=":uno: sticky top-0">
+                            <span class=":uno: text-base text-foreground font-medium"> 常规 </span>
+                        </div>
+                    </div>
+                    <div class=":uno: mt-5 md:col-span-3 md:mt-0 divide-y divide-border">
+                        <FormKit name="displayName" label="分组名称" type="text" validation="required"></FormKit>
+                        <FormKit name="priority" label="优先级" type="number" help="数字越小越靠前"></FormKit>
+                    </div>
+                </div>
+            </FormKit>
+            <div class=":uno: py-5">
+                <div class=":uno: border-t border-border"></div>
+            </div>
             <div class=":uno: md:grid md:grid-cols-4 md:gap-6">
                 <div class=":uno: md:col-span-1">
                     <div class=":uno: sticky top-0">
-                        <span class=":uno: text-base text-gray-900 font-medium"> 常规 </span>
+                        <span class=":uno: text-base text-foreground font-medium"> 元数据 </span>
                     </div>
                 </div>
-                <div class=":uno: mt-5 md:col-span-3 md:mt-0 divide-y divide-gray-100">
-                    <FormKit name="displayName" label="分组名称" type="text" validation="required"></FormKit>
-                    <FormKit name="priority" label="优先级" type="number" help="数字越小越靠前"></FormKit>
+                <div class=":uno: mt-5 md:col-span-3 md:mt-0 divide-y divide-border">
+                    <AnnotationsForm
+                            :key="formState.metadata.name"
+                            ref="annotationsFormRef"
+                            :value="formState.metadata.annotations"
+                            kind="TimelineGroup"
+                            group="timeline.xhhao.com"
+                    />
                 </div>
-            </div>
-        </FormKit>
-        <div class=":uno: py-5">
-            <div class=":uno: border-t border-gray-200"></div>
-        </div>
-        <div class=":uno: md:grid md:grid-cols-4 md:gap-6">
-            <div class=":uno: md:col-span-1">
-                <div class=":uno: sticky top-0">
-                    <span class=":uno: text-base text-gray-900 font-medium"> 元数据 </span>
-                </div>
-            </div>
-            <div class=":uno: mt-5 md:col-span-3 md:mt-0 divide-y divide-gray-100">
-                <AnnotationsForm
-                        :key="formState.metadata.name"
-                        ref="annotationsFormRef"
-                        :value="formState.metadata.annotations"
-                        kind="TimelineGroup"
-                        group="timeline.xhhao.com"
-                />
             </div>
         </div>
         <template #footer>
             <VSpace>
-                <VButton :loading="isSubmitting" type="secondary" @click="submitForm('timeline-group-form')"> 保存 </VButton>
+                <VButton :loading="isSubmitting" color="neutral" variant="solid" @click="submitForm('timeline-group-form')"> 保存 </VButton>
                 <VButton @click="modal?.close()">取消</VButton>
             </VSpace>
         </template>

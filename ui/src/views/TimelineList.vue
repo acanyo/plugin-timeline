@@ -265,141 +265,143 @@ const onEditingModalClose = () => {
 
 </script>
 <template>
-    <TimelineEditingModal
-            v-if="editingModal"
-            :timeline="selectedTimeline"
-            :group="selectedGroup"
-            @close="onEditingModalClose"
-            @saved="pageRefetch"
-    >
-        <template #append-actions>
-      <span @click="handleSelectPrevious">
-        <IconArrowLeft />
-      </span>
-            <span @click="handleSelectNext">
-        <IconArrowRight />
-      </span>
-        </template>
-    </TimelineEditingModal>
-    <AttachmentSelectorModal v-model:visible="attachmentModal" :accepts="['image/*']" @select="onAttachmentsSelect" />
-    <VPageHeader title="时间轴">
-        <template #icon>
-            <TablerClock />
-        </template>
-    </VPageHeader>
-    <div class=":uno: p-4">
-        <div class=":uno: flex flex-col gap-2 lg:flex-row">
-            <div class=":uno: w-full flex-none lg:w-96">
-                <GroupList ref="groupListRef" @select="groupSelectHandle" />
-            </div>
-            <div class=":uno: min-w-0 flex-1 shrink">
-                <VCard :body-class="[':uno: !p-0']">
-                    <template #header>
-                        <div class=":uno: block w-full bg-gray-50 px-4 py-3">
-                            <div
-                                class=":uno: relative flex flex-col flex-wrap items-start gap-4 sm:flex-row sm:items-center"
-                            >
+    <div data-timeline-ui>
+        <TimelineEditingModal
+                v-if="editingModal"
+                :timeline="selectedTimeline"
+                :group="selectedGroup"
+                @close="onEditingModalClose"
+                @saved="pageRefetch"
+        >
+            <template #append-actions>
+                <span @click="handleSelectPrevious">
+                    <IconArrowLeft />
+                </span>
+                <span @click="handleSelectNext">
+                    <IconArrowRight />
+                </span>
+            </template>
+        </TimelineEditingModal>
+        <AttachmentSelectorModal v-model:visible="attachmentModal" :accepts="['image/*']" @select="onAttachmentsSelect" />
+        <VPageHeader title="时间轴">
+            <template #icon>
+                <TablerClock />
+            </template>
+        </VPageHeader>
+        <div class=":uno: p-4">
+            <div class=":uno: flex flex-col gap-2 lg:flex-row">
+                <div class=":uno: w-full flex-none lg:w-96">
+                    <GroupList ref="groupListRef" @select="groupSelectHandle" />
+                </div>
+                <div class=":uno: min-w-0 flex-1 shrink">
+                    <VCard :body-class="[':uno: !p-0']">
+                        <template #header>
+                            <div class=":uno: block w-full bg-surface-subtle px-4 py-3">
                                 <div
-                                    v-permission="['plugin:timeline:manage']"
-                                    class=":uno: hidden items-center sm:flex"
+                                    class=":uno: relative flex flex-col flex-wrap items-start gap-4 sm:flex-row sm:items-center"
                                 >
-                                    <input
-                                        v-model="checkedAll"
-                                        type="checkbox"
-                                        @change="handleCheckAllChange"
-                                    />
-                                </div>
-                                <div class=":uno: flex w-full flex-1 items-center sm:w-auto">
-                                    <SearchInput
-                                        v-if="!selectedTimelineNames.length"
-                                        v-model="keyword"
-                                    />
-                                    <VSpace v-else>
-                                        <VButton type="danger" @click="handleDeleteInBatch">
-                                            删除
-                                        </VButton>
+                                    <div
+                                        v-permission="['plugin:timeline:manage']"
+                                        class=":uno: hidden items-center sm:flex"
+                                    >
+                                        <input
+                                            v-model="checkedAll"
+                                            type="checkbox"
+                                            @change="handleCheckAllChange"
+                                        />
+                                    </div>
+                                    <div class=":uno: flex w-full flex-1 items-center sm:w-auto">
+                                        <SearchInput
+                                            v-if="!selectedTimelineNames.length"
+                                            v-model="keyword"
+                                        />
+                                        <VSpace v-else>
+                                            <VButton color="danger" @click="handleDeleteInBatch">
+                                                删除
+                                            </VButton>
+                                        </VSpace>
+                                    </div>
+                                    <VSpace v-if="selectedGroup" spacing="lg" class=":uno: flex-wrap">
+                                        <div class=":uno: flex flex-row gap-2">
+                                            <div
+                                                class=":uno: group cursor-pointer rounded-md p-1 hover:bg-surface-hover"
+                                                @click="refetch()"
+                                            >
+                                                <IconRefreshLine
+                                                    v-tooltip="'刷新'"
+                                                    :class="{ 'timeline-animate-spin text-foreground': isFetching }"
+                                                    class=":uno: h-4 w-4 text-foreground-muted group-hover:text-foreground"
+                                                />
+                                            </div>
+                                        </div>
+                                        <VDropdown v-permission="['plugin:timeline:manage']">
+                                            <VButton size="xs"> 新增 </VButton>
+                                            <template #popper>
+                                                <VDropdownItem @click="handleOpenEditingModal()"> 新增 </VDropdownItem>
+                                                <VDropdownItem @click="attachmentModal = true"> 从附件库选择 </VDropdownItem>
+                                            </template>
+                                        </VDropdown>
                                     </VSpace>
                                 </div>
-                                <VSpace v-if="selectedGroup" spacing="lg" class=":uno: flex-wrap">
-                                    <div class=":uno: flex flex-row gap-2">
-                                        <div
-                                            class=":uno: group cursor-pointer rounded p-1 hover:bg-gray-200"
-                                            @click="refetch()"
-                                        >
-                                            <IconRefreshLine
-                                                v-tooltip="'刷新'"
-                                                :class="{ 'animate-spin text-gray-900': isFetching }"
-                                                class=":uno: h-4 w-4 text-gray-600 group-hover:text-gray-900"
-                                            />
-                                        </div>
-                                    </div>
-                                    <VDropdown v-permission="['plugin:timeline:manage']">
-                                        <VButton size="xs"> 新增 </VButton>
-                                        <template #popper>
-                                            <VDropdownItem @click="handleOpenEditingModal()"> 新增 </VDropdownItem>
-                                            <VDropdownItem @click="attachmentModal = true"> 从附件库选择 </VDropdownItem>
-                                        </template>
-                                    </VDropdown>
-                                </VSpace>
                             </div>
-                        </div>
-                    </template>
-                    <VLoading v-if="isLoading" />
-                    <Transition v-else-if="!selectedGroup" appear name="fade">
-                        <VEmpty message="请选择或新建分组" title="未选择分组"></VEmpty>
-                    </Transition>
-                    <Transition v-else-if="!searchResults.length" appear name="fade">
-                        <VEmpty message="你可以尝试刷新或者新建时间轴" title="当前没有时间轴">
-                            <template #actions>
-                                <VSpace>
-                                    <VButton @click="refetch"> 刷新</VButton>
-                                    <VButton v-permission="['plugin:timeline:manage']" type="primary" @click="handleOpenEditingModal()">
-                                        <template #icon>
-                                            <IconAddCircle class=":uno: size-full" />
-                                        </template>
-                                        新增时间轴
-                                    </VButton>
-                                </VSpace>
-                            </template>
-                        </VEmpty>
-                    </Transition>
-                    <Transition v-else appear name="fade">
-                        <div class=":uno: w-full overflow-x-auto">
-                            <table class=":uno: w-full border-spacing-0">
-                                <tbody class=":uno: divide-y divide-gray-100">
-                                    <TimelineListItem
-                                        v-for="timeline in searchResults"
-                                        :key="timeline.metadata.name"
-                                        :timeline="timeline"
-                                        @edit="handleOpenEditingModal"
-                                        @delete="pageRefetch"
-                                    >
-                                        <template #checkbox>
-                                            <input
-                                                v-model="selectedTimelineNames"
-                                                :value="timeline.metadata.name"
-                                                name="timeline-checkbox"
-                                                type="checkbox"
-                                            />
-                                        </template>
-                                    </TimelineListItem>
-                                </tbody>
-                            </table>
-                        </div>
-                    </Transition>
+                        </template>
+                        <VLoading v-if="isLoading" />
+                        <Transition v-else-if="!selectedGroup" appear name="fade">
+                            <VEmpty message="请选择或新建分组" title="未选择分组"></VEmpty>
+                        </Transition>
+                        <Transition v-else-if="!searchResults.length" appear name="fade">
+                            <VEmpty message="你可以尝试刷新或者新建时间轴" title="当前没有时间轴">
+                                <template #actions>
+                                    <VSpace>
+                                        <VButton @click="refetch()"> 刷新</VButton>
+                                        <VButton v-permission="['plugin:timeline:manage']" color="primary" @click="handleOpenEditingModal()">
+                                            <template #icon>
+                                                <IconAddCircle class=":uno: size-full" />
+                                            </template>
+                                            新增时间轴
+                                        </VButton>
+                                    </VSpace>
+                                </template>
+                            </VEmpty>
+                        </Transition>
+                        <Transition v-else appear name="fade">
+                            <div class=":uno: w-full overflow-x-auto">
+                                <table class=":uno: w-full border-spacing-0">
+                                    <tbody class=":uno: divide-y divide-border">
+                                        <TimelineListItem
+                                            v-for="timeline in searchResults"
+                                            :key="timeline.metadata.name"
+                                            :timeline="timeline"
+                                            @edit="handleOpenEditingModal"
+                                            @delete="pageRefetch"
+                                        >
+                                            <template #checkbox>
+                                                <input
+                                                    v-model="selectedTimelineNames"
+                                                    :value="timeline.metadata.name"
+                                                    name="timeline-checkbox"
+                                                    type="checkbox"
+                                                />
+                                            </template>
+                                        </TimelineListItem>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </Transition>
 
-                    <template #footer>
-                        <VPagination
-                            v-model:page="page"
-                            v-model:size="size"
-                            page-label="页"
-                            size-label="条 / 页"
-                            :total-label="`共 ${total} 项数据`"
-                            :total="total"
-                            :size-options="[20, 30, 50, 100]"
-                        />
-                    </template>
-                </VCard>
+                        <template #footer>
+                            <VPagination
+                                v-model:page="page"
+                                v-model:size="size"
+                                page-label="页"
+                                size-label="条 / 页"
+                                :total-label="`共 ${total} 项数据`"
+                                :total="total"
+                                :size-options="[20, 30, 50, 100]"
+                            />
+                        </template>
+                    </VCard>
+                </div>
             </div>
         </div>
     </div>

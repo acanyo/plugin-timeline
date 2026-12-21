@@ -1,3 +1,9 @@
 packages:
   - 'ui'
   - 'packages/**'
+
+allowBuilds:
+  '@parcel/watcher': false
+  core-js: false
+  esbuild: true
+  vue-demi: true

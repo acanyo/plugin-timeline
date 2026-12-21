@@ -11,6 +11,7 @@ import {
     VEntity,
     VEntityField,
     VLoading,
+    VSpace,
     VStatusDot,
 } from "@halo-dev/components";
 import { useQuery } from "@tanstack/vue-query";
@@ -40,9 +41,9 @@ async function computeGroupCounts() {
                 { params: { page: 1, size: 1, group: group.metadata.name } }
             );
             const count = data.total ?? (data.items?.length || 0);
-            group.status = { ...(group.status || {}), timelineCount: count } as any;
-        } catch (e) {
-            group.status = { ...(group.status || {}), timelineCount: 0 } as any;
+            group.status = { ...group.status, timelineCount: count };
+        } catch {
+            group.status = { ...group.status, timelineCount: 0 };
         }
     });
     await Promise.all(promises);
@@ -171,7 +172,7 @@ function onGroupEditingModalClose() {
                 <table class=":uno: w-full border-spacing-0">
                     <VueDraggable
                             v-model="groups"
-                            class=":uno: divide-y divide-gray-100"
+                            class=":uno: divide-y divide-border"
                             group="group"
                             handle=".drag-element"
                             item-key="metadata.name"
@@ -187,7 +188,7 @@ function onGroupEditingModalClose() {
                         >
                             <template #prepend>
                                 <div
-                                        class=":uno: drag-element absolute inset-y-0 left-0 hidden w-3.5 cursor-move items-center bg-gray-100 transition-all group-hover:flex hover:bg-gray-200"
+                                        class=":uno: drag-element absolute inset-y-0 left-0 hidden w-3.5 cursor-move items-center bg-surface-muted text-foreground-muted transition-all group-hover:flex hover:bg-surface-hover"
                                 >
                                     <IconList class=":uno: size-3.5" />
                                 </div>
@@ -203,7 +204,7 @@ function onGroupEditingModalClose() {
                             <template #end>
                                 <VEntityField v-if="group.metadata.deletionTimestamp">
                                     <template #description>
-                                        <VStatusDot v-tooltip="`删除中`" state="warning" animate />
+                                        <VStatusDot v-tooltip="`删除中`" color="warning" animate />
                                     </template>
                                 </VEntityField>
                             </template>
@@ -220,11 +221,11 @@ function onGroupEditingModalClose() {
 
         <template v-if="!isLoading" #footer>
             <Transition appear name="fade">
-                <!-- @unocss-skip-start -->
                 <VButton
                         v-permission="['plugin:timeline:manage']"
                         block
-                        type="secondary"
+                        color="neutral"
+                        variant="solid"
                         @click="handleOpenEditingModal(undefined)"
                 >
                     新增分组

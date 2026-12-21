@@ -15,8 +15,6 @@ import { markRaw } from "vue";
 import MdiDeleteForeverOutline from "~icons/mdi/delete-forever-outline?color=red";
 import { deleteNode } from "../utils/delete-node";
 import TablerClock from '~icons/tabler/clock?width=1.2em&height=1.2em';
-import MdiViewAgendaOutline from '~icons/mdi/view-agenda-outline?width=1.2em&height=1.2em';
-import MdiViewAgenda from '~icons/mdi/view-agenda?width=1.2em&height=1.2em';
 import BubbleItemICardTitle from "@/editor/BubbleItemICardTitle.vue";
 import BubbleItemLayoutSelect from "@/editor/BubbleItemLayoutSelect.vue";
 import MdiFormatTitle from '~icons/mdi/format-title?width=1.2em&height=1.2em';

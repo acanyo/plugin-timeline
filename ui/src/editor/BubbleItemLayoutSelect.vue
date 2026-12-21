@@ -87,7 +87,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div ref="containerRef" class="likcc-timeline-layout-select-container" @click.stop>
+  <div ref="containerRef" data-timeline-ui class="likcc-timeline-layout-select-container" @click.stop>
     <div
       class="likcc-timeline-layout-select-trigger"
       @click="handleToggle"
@@ -109,6 +109,7 @@ onUnmounted(() => {
     <div
       v-if="isOpen"
       ref="dropdownRef"
+      data-timeline-ui
       class="likcc-timeline-layout-select-dropdown"
       :style="{
         position: 'fixed',
@@ -133,84 +134,86 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-.likcc-timeline-layout-select-container {
-  position: relative;
-  min-width: 120px;
-}
+@layer halo-plugins.timeline {
+  .likcc-timeline-layout-select-container {
+    position: relative;
+    min-width: 120px;
+  }
 
-.likcc-timeline-layout-select-trigger {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 6px 10px;
-  background-color: white;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  min-height: 32px;
-}
+  .likcc-timeline-layout-select-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    background-color: var(--ui-color-surface);
+    border: 1px solid var(--ui-color-input);
+    border-radius: var(--ui-radius-md);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-height: 32px;
+  }
 
-.likcc-timeline-layout-select-trigger:hover {
-  border-color: #9ca3af;
-  background-color: #f9fafb;
-}
+  .likcc-timeline-layout-select-trigger:hover {
+    border-color: var(--ui-color-border-strong);
+    background-color: var(--ui-color-surface-hover);
+  }
 
-.likcc-timeline-layout-select-trigger:focus {
-  outline: none;
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-}
+  .likcc-timeline-layout-select-trigger:focus {
+    outline: none;
+    border-color: var(--ui-color-primary);
+    box-shadow: 0 0 0 var(--ui-focus-ring-width, 2px) var(--ui-color-ring);
+  }
 
-.likcc-timeline-layout-select-text {
-  color: #374151;
-  font-size: 14px;
-  line-height: 1.5;
-  flex: 1;
-  text-align: left;
-}
+  .likcc-timeline-layout-select-text {
+    color: var(--ui-color-foreground);
+    font-size: 14px;
+    line-height: 1.5;
+    flex: 1;
+    text-align: left;
+  }
 
-.likcc-timeline-layout-select-arrow {
-  color: #6b7280;
-  transition: transform 0.2s ease;
-  flex-shrink: 0;
-  margin-left: 8px;
-}
+  .likcc-timeline-layout-select-arrow {
+    color: var(--ui-color-foreground-muted);
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+    margin-left: 8px;
+  }
 
-.likcc-timeline-layout-select-arrow-open {
-  transform: rotate(180deg);
-}
+  .likcc-timeline-layout-select-arrow-open {
+    transform: rotate(180deg);
+  }
 
-.likcc-timeline-layout-select-dropdown {
-  background-color: white;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  overflow: hidden;
-  min-width: 120px;
-}
+  .likcc-timeline-layout-select-dropdown {
+    background-color: var(--ui-color-surface-elevated);
+    border: 1px solid var(--ui-color-border);
+    border-radius: var(--ui-radius-md);
+    box-shadow: var(--ui-shadow-md);
+    overflow: hidden;
+    min-width: 120px;
+  }
 
-.likcc-timeline-layout-select-option {
-  padding: 8px 12px;
-  color: #374151;
-  font-size: 14px;
-  line-height: 1.5;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
+  .likcc-timeline-layout-select-option {
+    padding: 8px 12px;
+    color: var(--ui-color-foreground);
+    font-size: 14px;
+    line-height: 1.5;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
 
-.likcc-timeline-layout-select-option:hover {
-  background-color: #f3f4f6;
-}
+  .likcc-timeline-layout-select-option:hover {
+    background-color: var(--ui-color-surface-hover);
+  }
 
-.likcc-timeline-layout-select-option-active {
-  background-color: #eff6ff;
-  color: #1e40af;
-  font-weight: 500;
-}
+  .likcc-timeline-layout-select-option-active {
+    background-color: var(--ui-color-primary-soft);
+    color: var(--ui-color-primary-strong);
+    font-weight: 500;
+  }
 
-.likcc-timeline-layout-select-option-active:hover {
-  background-color: #dbeafe;
+  .likcc-timeline-layout-select-option-active:hover {
+    background-color: var(--ui-color-surface-selected);
+  }
 }
 </style>
 

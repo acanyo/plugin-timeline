@@ -82,26 +82,26 @@ const hasImage = computed(() => !!props.timeline.spec?.image);
 
         <template #start>
             <div class=":uno: flex items-center gap-3">
-                <div v-if="hasImage" class=":uno: size-12 flex-shrink-0 overflow-hidden rounded">
+                <div v-if="hasImage" class=":uno: size-12 flex-shrink-0 overflow-hidden rounded-md">
                     <LazyImage
                         :src="timeline.spec?.image || ''"
                         :alt="displayTitle"
                         classes=":uno: size-full object-cover"
                     >
                         <template #loading>
-                            <div class=":uno: size-full flex items-center justify-center bg-gray-100">
-                                <IconImage class=":uno: size-6 text-gray-400" />
+                            <div class=":uno: size-full flex items-center justify-center bg-surface-muted">
+                                <IconImage class=":uno: size-6 text-foreground-subtle" />
                             </div>
                         </template>
                         <template #error>
-                            <div class=":uno: size-full flex items-center justify-center bg-gray-100">
-                                <IconImage class=":uno: size-6 text-gray-400" />
+                            <div class=":uno: size-full flex items-center justify-center bg-surface-muted">
+                                <IconImage class=":uno: size-6 text-foreground-subtle" />
                             </div>
                         </template>
                     </LazyImage>
                 </div>
-                <div v-else class=":uno: size-12 flex-shrink-0 flex items-center justify-center rounded bg-gray-100">
-                    <IconCalendar class=":uno: size-6 text-gray-400" />
+                <div v-else class=":uno: size-12 flex-shrink-0 flex items-center justify-center rounded-md bg-surface-muted">
+                    <IconCalendar class=":uno: size-6 text-foreground-subtle" />
                 </div>
                 <VEntityField
                     :title="displayTitle"
@@ -113,7 +113,7 @@ const hasImage = computed(() => !!props.timeline.spec?.image);
         <template #end>
             <VEntityField v-if="timeline.metadata.deletionTimestamp">
                 <template #description>
-                    <VStatusDot v-tooltip="`删除中`" state="warning" animate />
+                    <VStatusDot v-tooltip="`删除中`" color="warning" animate />
                 </template>
             </VEntityField>
         </template>

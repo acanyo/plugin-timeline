@@ -1,0 +1,34 @@
+@layer halo-plugins.timeline.theme {
+  [data-timeline-ui] {
+    --spacing: 0.25rem;
+    --font-sans: var(--ui-font-sans);
+    --font-mono: var(--ui-font-mono);
+    --fontWeight-medium: 500;
+    --text-sm-fontSize: 0.875rem;
+    --text-sm-lineHeight: 1.25rem;
+    --text-base-fontSize: 1rem;
+    --text-base-lineHeight: 1.5rem;
+    --radius-xs: var(--ui-radius-xs);
+    --radius-sm: var(--ui-radius-sm);
+    --radius-md: var(--ui-radius-md);
+    --radius-lg: var(--ui-radius-lg);
+    --radius-xl: var(--ui-radius-xl);
+    --radius-2xl: var(--ui-radius-2xl);
+    --radius-3xl: var(--ui-radius-3xl);
+    --radius-base: var(--ui-radius);
+    --default-transition-duration: 150ms;
+    --default-transition-timingFunction: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer halo-plugins.timeline {
+  @keyframes timeline-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .timeline-animate-spin {
+    animation: timeline-spin 1s linear infinite;
+  }
+}

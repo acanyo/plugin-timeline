@@ -3,10 +3,7 @@ import type {NodeViewProps} from "@halo-dev/richtext-editor";
 import { NodeViewWrapper } from "@halo-dev/richtext-editor";
 import '@xhhaocom/timeline-view';
 import {computed, h} from "vue";
-import {
-  VButton,
-  VEmpty
-} from "@halo-dev/components";
+import { VEmpty } from "@halo-dev/components";
 import TablerClock from "~icons/tabler/clock";
 
 const props = defineProps<NodeViewProps>();
@@ -38,6 +35,7 @@ const timelineComponent = computed(() => {
 <template>
   <node-view-wrapper
     as="div"
+    data-timeline-ui
     :class="['timeline-view-container', {'timeline-view-container--selected': selected}]">
     <div class="timeline-view-nav">
       <div class="timeline-view-nav-start">
@@ -88,71 +86,57 @@ const timelineComponent = computed(() => {
 </template>
 
 <style>
-.timeline-view-container {
-  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
-  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);
-  box-shadow: var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow, 0 0 #0000);
-  --tw-ring-opacity: 1;
-  --tw-ring-color: rgb(229 231 235 / var(--tw-ring-opacity));
-  border-radius: 4px;
-  overflow: hidden;
-  margin-top: .75em
-}
+@layer halo-plugins.timeline {
+  .timeline-view-container {
+    border: 1px solid var(--ui-color-border);
+    border-radius: var(--ui-radius-md);
+    overflow: hidden;
+    margin-top: 0.75em;
+    background-color: var(--ui-color-surface);
+  }
 
-.timeline-view-container--selected {
-  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
-  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
-  box-shadow: var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow, 0 0 #0000);
-  --tw-ring-color: inherit
-}
+  .timeline-view-container--selected {
+    border-color: var(--ui-color-primary);
+    box-shadow: 0 0 0 1px var(--ui-color-primary);
+  }
 
-.timeline-view-nav {
-  border-bottom: 1px #e7e7e7 solid;
-  display: flex;
-  padding: 5px 10px;
-  align-items: center;
-}
+  .timeline-view-nav {
+    border-bottom: 1px solid var(--ui-color-border);
+    display: flex;
+    padding: 5px 10px;
+    align-items: center;
+    color: var(--ui-color-foreground);
+  }
 
-.timeline-view-nav-start {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 14px;
-}
+  .timeline-view-nav-start {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+  }
 
-.timeline-view-nav-end {
-  justify-content: flex-end;
-}
+  .timeline-view-nav-end {
+    justify-content: flex-end;
+  }
 
   .timeline-view-preview {
     padding: 5px 10px;
     background: transparent;
+    --timeline-bg-color: transparent;
+    --timeline-bg-color-hover: var(--ui-color-surface-hover);
   }
 
   .timeline-view-preview timeline-view {
     display: block;
   }
 
-  /* 通过 CSS 变量确保编辑器中的时间轴样式与前端一致 */
-  .timeline-view-preview {
-    --timeline-bg-color: transparent;
-    --timeline-bg-color-hover: #f9fafb;
+  .timeline-group-select-wrapper {
+    min-width: 200px;
   }
 
-  /* 深色主题下的变量 */
-  .dark .timeline-view-preview,
-  [data-theme="dark"] .timeline-view-preview,
-  html.dark .timeline-view-preview {
-    --timeline-bg-color: transparent;
-    --timeline-bg-color-hover: #1f2937;
+  .timeline-group-select-input {
+    font-size: 14px;
   }
-
-.timeline-group-select-wrapper {
-  min-width: 200px;
-}
-
-.timeline-group-select-input {
-  font-size: 14px;
 }
 </style>
